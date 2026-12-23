@@ -1,0 +1,17 @@
+cmd/sentinel/
+  main.go              # parse de flags, wiring, saída CLI
+internal/
+  osint/
+    client.go          # Client, *Context, timeouts, retry/limites
+    service.go         # Execute(ctx, module, target) + tipos de resultado
+    username.go        # consulta concorrente com errgroup/semáforo + ctx
+    domain.go / ip.go / email.go / phone.go / metadata.go / search.go
+  report/
+    report.go          # SaveJSON, SaveHTML, formatadores
+  history/
+    store.go           # leitura/escrita do history.jsonl
+  banco/
+    banco.go           # lista de coleta de vazamentos
+tui/
+    app.go             # loop da TUI, renderização, abstração de terminal
+    screen.go          # ajustes de tela
